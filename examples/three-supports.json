@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "Узел роликоопор",
+  "designation": "УРО.00.000",
+  "configuration": "Основная",
+  "definitions": [
+    {
+      "id": "support",
+      "Designation": "УРО.01.000",
+      "Name": "Роликоопора",
+      "Category": "Сборочные единицы",
+      "Material": "",
+      "Mass": null,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": ""
+    },
+    {
+      "id": "bolt",
+      "Designation": "ISO 4017 M8×25",
+      "Name": "Болт М8×25",
+      "Category": "Стандартные изделия",
+      "Material": "Сталь 8.8",
+      "Mass": 0.017,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Standard": "ISO 4017"
+    },
+    {
+      "id": "washer",
+      "Designation": "ISO 7089-8",
+      "Name": "Шайба плоская 8",
+      "Category": "Стандартные изделия",
+      "Material": "Сталь",
+      "Mass": 0.002,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Standard": "ISO 7089"
+    },
+    {
+      "id": "roller",
+      "Designation": "УРО.01.001",
+      "Name": "Ролик",
+      "Category": "Детали",
+      "Material": "Сталь 20",
+      "Mass": 0.53,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "DrawingRequired": false
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "o-support",
+      "definitionId": "support",
+      "parentId": null,
+      "Quantity": 3
+    },
+    {
+      "id": "o-bolt",
+      "definitionId": "bolt",
+      "parentId": "o-support",
+      "Quantity": 4
+    },
+    {
+      "id": "o-washer",
+      "definitionId": "washer",
+      "parentId": "o-support",
+      "Quantity": 4
+    },
+    {
+      "id": "o-roller",
+      "definitionId": "roller",
+      "parentId": "o-support",
+      "Quantity": 1
+    }
+  ]
+}

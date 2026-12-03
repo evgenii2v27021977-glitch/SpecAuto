@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><base href="../dist/"><title>SpecAuto · браузерные тесты</title><h1>Интеграционные тесты SpecAuto</h1><button id="run">Запустить тесты</button><pre id="result"></pre>
+<script src="vendor/jszip.min.js"></script><script src="vendor/specauto-font.js"></script><script src="templates.js"></script><script src="model.js"></script><script src="io.js"></script><script src="release.js"></script><script src="pdfview.js"></script>
+<script>
+const assetUrl = p=>new URL(p,document.baseURI).href;
+const check=(condition,message)=>{if(!condition)throw Error(message);document.getElementById('result').textContent+='✓ '+message+'\n'};
+document.getElementById('run').onclick=async function(){
+ const report=document.getElementById('result');report.textContent='';this.disabled=true;
+ const sample=fresh('Автоматическая проверка '+uid());
+ try {
+   const bytes=new Uint8Array(await (await fetch(assetUrl('data/three-supports.xlsx'))).arrayBuffer());
+   const pack=await unpack([new File([bytes],'образец.xlsx')]);sample.files=pack.files;
+   const sheet=(await TemplateEngine.readXlsx(bytes))[0];Object.assign(sample,tableModel(sheet.rows.slice(1),sheet.rows[0].map(guess),'XLSX'));
+   check(projectModel(sample).rows.find(r=>r.d.Name==='Болт М8×25').qty===12,'Импорт XLSX и вложенный расчёт 3 × 4 = 12');
+   const doc = {path:'образец.pdf',kind:'pdf',blob:await (await fetch(assetUrl('data/gearbox-drawing.pdf'))).blob(),link:sample.definitions[0].id};
+   await inspectDrawing(doc);check(doc.sheets===1&&!doc.failed,'PDF.js читает загруженный чертёж и считает листы');sample.files.push(doc);
+   await ProjectManager.save(sample);const reopened=(await ProjectManager.list()).find(p=>p.id===sample.id);
+   check(reopened.files[1].blob.size===doc.blob.size&&projectModel(reopened).rows.length===4,'IndexedDB восстанавливает состав, PDF и привязку после открытия нового соединения');
+   const next=structuredClone(sample);next.version++;await ProjectManager.save(next,sample.version);
+   let conflict=false;try{await ProjectManager.save(sample,sample.version)}catch{conflict=true}check(conflict,'Параллельное устаревшее сохранение отклонено');
+   const serialized=JSON.parse(JSON.stringify(await portable(next)));const restored=await restoreAttachments(serialized);
+   check(restored.length===2&&restored[1].link===doc.link&&restored[1].blob.size===doc.blob.size,'Переносимый JSON восстанавливает вложения и привязки');
+   const rel=await releaseFiles(next,['bom','register'],['pdf','xlsx'],true);
+   const zip=await JSZip.loadAsync(await rel.archive.arrayBuffer());
+   check(Object.keys(zip.files).some(x=>x.endsWith('manifest.json'))&&rel.version===next.version,'Реальный архив выпуска фиксирует версию модели');
+   const pdf=await readPdf(rel.files.find(f=>f.path.endsWith('.pdf')).blob);check(pdf.numPages>=1,'Выпущенная спецификация читается независимым PDF-парсером');await pdf.destroy();
+   report.textContent+='Все проверки пройдены.';
+ }catch(e){report.textContent+='Ошибка: '+e.message}finally{await ProjectManager.remove(sample.id);this.disabled=false}
+};
+</script></html>

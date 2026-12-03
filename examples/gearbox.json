@@ -1,0 +1,238 @@
+{
+  "name": "Червячный редуктор",
+  "designation": "РЧ-063.00.000",
+  "configuration": "Основная",
+  "definitions": [
+    {
+      "id": "train",
+      "Designation": "РЧ-063.01.000",
+      "Name": "Узел червячного колеса",
+      "Category": "Сборочные единицы",
+      "Material": "",
+      "Mass": null,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": ""
+    },
+    {
+      "id": "shaft",
+      "Designation": "РЧ-063.01.002",
+      "Name": "Вал колеса",
+      "Category": "Детали",
+      "Material": "Сталь 45",
+      "Mass": 0.78,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Drawing": "РЧ-063.01.002.pdf"
+    },
+    {
+      "id": "wheel",
+      "Designation": "РЧ-063.01.001",
+      "Name": "Колесо червячное",
+      "Category": "Детали",
+      "Material": "БрО10Ф1",
+      "Mass": 1.84,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "DrawingRequired": false
+    },
+    {
+      "id": "key",
+      "Designation": "DIN 6885-A 8×7×32",
+      "Name": "Шпонка призматическая 8×7×32",
+      "Category": "Стандартные изделия",
+      "Material": "Сталь 45",
+      "Mass": 0.014,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Standard": "DIN 6885-1"
+    },
+    {
+      "id": "support",
+      "Designation": "РЧ-063.02.000",
+      "Name": "Опора подшипниковая",
+      "Category": "Сборочные единицы",
+      "Material": "",
+      "Mass": null,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": ""
+    },
+    {
+      "id": "bearing",
+      "Designation": "6205-2RS",
+      "Name": "Подшипник радиальный 25×52×15",
+      "Category": "Прочие изделия",
+      "Material": "",
+      "Mass": 0.13,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Manufacturer": "Учебный каталог",
+      "PartNumber": "BR-6205-2RS"
+    },
+    {
+      "id": "plate",
+      "Designation": "РЧ-063.02.001",
+      "Name": "Крышка подшипника",
+      "Category": "Детали",
+      "Material": "",
+      "Mass": 0.18,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "DrawingRequired": false
+    },
+    {
+      "id": "screw",
+      "Designation": "ISO 4762 M6×20",
+      "Name": "Винт М6×20",
+      "Category": "Стандартные изделия",
+      "Material": "Сталь 8.8",
+      "Mass": 0.006,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Standard": "ISO 4762"
+    },
+    {
+      "id": "housing",
+      "Designation": "РЧ-063.00.001",
+      "Name": "Корпус редуктора",
+      "Category": "Детали",
+      "Material": "СЧ20",
+      "Mass": 5.4,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "DrawingRequired": false
+    },
+    {
+      "id": "worm",
+      "Designation": "РЧ-063.00.002",
+      "Name": "Червяк",
+      "Category": "Детали",
+      "Material": "Сталь 40Х",
+      "Mass": 0.69,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "DrawingRequired": false
+    },
+    {
+      "id": "ring",
+      "Designation": "DIN 472-52",
+      "Name": "Кольцо стопорное 52",
+      "Category": "Стандартные изделия",
+      "Material": "Сталь пружинная",
+      "Mass": 0.004,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Standard": "DIN 472"
+    },
+    {
+      "id": "seal",
+      "Designation": "АС-25×40×7",
+      "Name": "Манжета выходного вала",
+      "Category": "Прочие изделия",
+      "Material": "NBR",
+      "Mass": 0.014,
+      "Unit": "шт.",
+      "Configuration": "Основная",
+      "Revision": "A",
+      "FilePath": "",
+      "Manufacturer": "Учебный каталог",
+      "PartNumber": "SE-254007"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "o-train",
+      "definitionId": "train",
+      "parentId": null,
+      "Quantity": 1
+    },
+    {
+      "id": "o-shaft",
+      "definitionId": "shaft",
+      "parentId": "o-train",
+      "Quantity": 1
+    },
+    {
+      "id": "o-wheel",
+      "definitionId": "wheel",
+      "parentId": "o-train",
+      "Quantity": 1
+    },
+    {
+      "id": "o-key",
+      "definitionId": "key",
+      "parentId": "o-train",
+      "Quantity": 1
+    },
+    {
+      "id": "o-support",
+      "definitionId": "support",
+      "parentId": null,
+      "Quantity": 2
+    },
+    {
+      "id": "o-bearing",
+      "definitionId": "bearing",
+      "parentId": "o-support",
+      "Quantity": 1
+    },
+    {
+      "id": "o-plate",
+      "definitionId": "plate",
+      "parentId": "o-support",
+      "Quantity": 1
+    },
+    {
+      "id": "o-screw",
+      "definitionId": "screw",
+      "parentId": "o-support",
+      "Quantity": 4
+    },
+    {
+      "id": "o-ring",
+      "definitionId": "ring",
+      "parentId": "o-support",
+      "Quantity": 1
+    },
+    {
+      "id": "o-housing",
+      "definitionId": "housing",
+      "parentId": null,
+      "Quantity": 1
+    },
+    {
+      "id": "o-worm",
+      "definitionId": "worm",
+      "parentId": null,
+      "Quantity": 1
+    },
+    {
+      "id": "o-seal",
+      "definitionId": "seal",
+      "parentId": null,
+      "Quantity": 2
+    }
+  ],
+  "schemaVersion": 1
+}
